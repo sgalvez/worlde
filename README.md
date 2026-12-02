@@ -1,14 +1,18 @@
 # Worlde Mini Studio
 
+**[Abrir la aplicación en GitHub Pages](https://sgalvez.github.io/worlde/)**
+
+Disponible en **https://sgalvez.github.io/worlde/**. Abre el enlace en Edge o Chrome de Windows; no necesitas iniciar WSL ni localhost.
+
 Sintetizador local para tocar un Worlde Mini USB y escuchar por los parlantes del computador. Sin dependencias de npm, cuentas, fuentes externas ni descargas de muestras.
 
 ## GitHub Pages
 
-El sitio está preparado para `https://sgalvez.github.io/worlde/`. El workflow `.github/workflows/pages.yml` verifica el código y publica solo `public/` al actualizar `main`. En Settings → Pages del repositorio, la fuente debe ser **GitHub Actions**. La URL solo está disponible después de un despliegue exitoso.
+El sitio está publicado en [https://sgalvez.github.io/worlde/](https://sgalvez.github.io/worlde/). El workflow `.github/workflows/pages.yml` verifica el código y publica solo `public/` al actualizar `main`. En Settings → Pages del repositorio, la fuente debe ser **GitHub Actions**. El despliegue inicial se verificó correctamente.
 
 En Pages no necesitas Node ni WSL: abre el enlace HTTPS en Edge/Chrome de Windows y permite MIDI. Los sonidos se generan localmente. El alojamiento no reduce el búfer de Bluetooth. Las rutas son relativas para funcionar tanto en `/worlde/` como en localhost.
 
-## Abrir el estudio
+## Ejecutar una copia local (opcional)
 
 En WSL:
 
@@ -72,7 +76,7 @@ Puedes probar las funciones con sus controles en pantalla antes de asignarlas. L
 
 **Llegan notas pero no se oye:** activa audio, prueba la frase de demostración, revisa volumen de la interfaz, mezclador de Windows y salida predeterminada. Selecciona otro sonido para restablecer controles MIDI. Si cambias la salida, recarga y activa audio otra vez.
 
-**No abre la página:** mantén `npm start` funcionando y prueba `http://127.0.0.1:3000`. Si desactivaste el reenvío localhost de WSL, revisa esa configuración. No abras mediante una IP de LAN: Web MIDI necesita un contexto seguro, como localhost.
+**No abre la copia local:** mantén `npm start` funcionando y prueba `http://127.0.0.1:3000`. Si desactivaste el reenvío localhost de WSL, revisa esa configuración. No abras mediante una IP de LAN: Web MIDI necesita un contexto seguro, como localhost.
 
 Consulta opcional desde **PowerShell de Windows**, sin administrador:
 
