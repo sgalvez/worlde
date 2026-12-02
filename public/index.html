@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16191c">
+  <meta name="description" content="Un pequeño estudio de sonido para tu controlador Worlde Mini.">
+  <title>Worlde Mini — Studio</title><link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css"><script type="module" src="./app.js"></script>
+</head>
+<body>
+<main>
+  <header class="masthead"><a class="brand" href="./" aria-label="Worlde Mini Studio, inicio"><span class="brand-icon" aria-hidden="true">▥</span> WORLDE<span class="brand-mini">mini</span><span class="divider"></span><span class="studio">STUDIO</span></a><span class="local-tag">TU ESTUDIO LOCAL</span></header>
+  <section class="intro"><div><p class="eyebrow">DEL TECLADO A TUS PARLANTES</p><h1>Conecta. Toca. Suena.</h1><p>Tu Mini pone las notas. Nosotros ponemos el sonido.</p></div><button id="demo" class="button subtle">▷ Probar sonido</button></section>
+  <section class="connection panel" aria-label="Conexión y audio">
+    <div class="connection-cell"><span class="eyebrow">ENTRADA MIDI</span><div class="status-line"><span class="dot" id="midi-dot"></span><strong id="midi-status">Sin conectar</strong></div><label class="sr-only" for="midi-input">Dispositivo MIDI</label><select id="midi-input" disabled><option>Conecta tu controlador</option></select><button id="connect" class="button outline">Conectar MIDI</button></div>
+    <div class="connection-cell audio-cell"><span class="eyebrow">SALIDA DE AUDIO</span><div class="status-line"><span class="dot" id="audio-dot"></span><strong id="audio-status">Audio apagado</strong></div><p>Salida predeterminada de Windows</p><button id="enable" class="button primary">Activar audio</button></div>
+    <div class="connection-help"><span class="step-icon" aria-hidden="true">⌁</span><strong>Un cable. Todo listo.</strong><p>Conecta el USB, activa el audio y permite el acceso MIDI. Abre este estudio en <b>Edge o Chrome de Windows</b>.</p><a href="#help">Ayuda de conexión</a></div>
+  </section>
+  <p id="notice" class="notice" role="status">Activa el audio para empezar. También puedes tocar con el mouse o el teclado del computador.</p>
+  <section class="latency-panel panel" aria-label="Respuesta y latencia">
+    <div><label class="fast-toggle"><input id="fast-mode" type="checkbox"> Respuesta rápida</label><p>Ataque de 2 ms y salida sin espera del compresor. Cambia ligeramente el sonido.</p></div>
+    <div class="latency-readings"><span>Motor: <output id="base-latency">—</output></span><span>Salida estimada: <output id="output-latency">—</output></span><span>Entrega MIDI p95: <output id="midi-latency">—</output></span></div>
+    <p class="latency-help">Para tocar con menos retraso, usa los parlantes integrados o audífonos por cable. Bluetooth puede añadir demora que este modo no elimina. Estos indicadores no miden todo el tiempo entre pulsar una tecla y escucharla.</p>
+  </section>
+  <section class="instrument panel" aria-label="Sintetizador">
+    <div class="instrument-top"><div><p class="eyebrow">ELIGE TU SONIDO</p><h2>Un pequeño universo sonoro.</h2></div><span class="poly-tag">POLIFÓNICO · 32 VOCES</span></div>
+    <div class="presets" role="group" aria-label="Instrumentos">
+      <button class="preset selected" data-preset="electric" aria-pressed="true"><span class="preset-symbol" aria-hidden="true">≈</span><strong>Piano eléctrico</strong><span>Suave y redondo</span></button>
+      <button class="preset" data-preset="warm" aria-pressed="false"><span class="preset-symbol">≋</span><strong>Pad cálido</strong><span>Texturas que respiran</span></button>
+      <button class="preset" data-preset="pluck" aria-pressed="false"><span class="preset-symbol">⋄</span><strong>Pluck cristal</strong><span>Corto y brillante</span></button>
+      <button class="preset" data-preset="bass" aria-pressed="false"><span class="preset-symbol">∿</span><strong>Bajo analógico</strong><span>Profundo y con cuerpo</span></button>
+    </div>
+    <div class="sound-controls">
+      <label class="slider-control" for="volume"><span>Volumen <output id="volume-value">35%</output></span><input id="volume" type="range" min="0" max="100" value="35"><small>Salida general</small></label>
+      <label class="slider-control" for="tone"><span>Brillo <output id="tone-value">72%</output></span><input id="tone" type="range" min="0" max="100" value="72"><small>Oscuro a luminoso</small></label>
+      <label class="slider-control" for="attack"><span>Ataque <output id="attack-value">8 ms</output></span><input id="attack" type="range" min="2" max="1500" value="8"><small>Cómo comienza la nota</small></label>
+      <label class="slider-control" for="release"><span>Cola <output id="release-value">450 ms</output></span><input id="release" type="range" min="30" max="2500" value="450"><small>Cómo se desvanece</small></label>
+    </div>
+    <div class="display-strip"><div class="note-readout"><span class="eyebrow">ÚLTIMA NOTA</span><strong id="last-note">—</strong><span id="velocity">Esperando tu primera nota</span></div><canvas id="scope" width="480" height="80" aria-label="Forma de onda del audio generado"></canvas><div class="voice-readout"><strong id="voices">0</strong><span>notas activas</span><span id="sustain">Sustain libre</span></div></div>
+    <div class="keyboard-toolbar"><div class="octave"><span>Octava en pantalla</span><button id="octave-down" aria-label="Bajar octava">−</button><output id="octave-value">4</output><button id="octave-up" aria-label="Subir octava">+</button></div><button id="panic" class="panic">Silenciar todo <kbd>Esc</kbd></button></div>
+    <div class="keyboard-scroll"><div id="keyboard" class="keyboard" role="group" aria-label="Teclado de piano, dos octavas"></div></div>
+    <div class="keyboard-caption"><span><kbd>A</kbd>–<kbd>K</kbd> teclas blancas · <kbd>W E T Y U</kbd> teclas negras</span><span><kbd>Z</kbd> / <kbd>X</kbd> octava · <kbd>Espacio</kbd> sustain</span></div>
+  </section>
+  <section class="panel knobs-panel" aria-label="Asignación de perillas MIDI">
+    <div class="section-heading"><h2>Tus perillas, tu sonido.</h2><button id="clear-mappings" class="button outline">Borrar asignaciones</button></div>
+    <p class="secondary">16 funciones para tus 16 perillas. Pulsa «Aprender», gira una perilla del Worlde y quedará asignada. Usa modo Continuous / Absolute en el controlador.</p>
+    <p id="learn-status" class="learn-status" role="status">Conecta MIDI para asignar. Las asociaciones se guardan en este navegador.</p>
+    <details><summary>Mostrar controles y asignaciones</summary><div id="knob-controls" class="knob-grid"></div></details>
+    <p class="secondary">Ataque, decaimiento, nivel sostenido y cola se aplican a las notas nuevas. El resto modifica también las notas que mantienes. Con respuesta rápida, el ataque queda limitado a 2 ms.</p>
+  </section>
+  <div class="bottom-grid">
+    <section class="panel monitor" aria-label="Monitor MIDI"><div class="section-heading"><h2>La señal, en vivo.</h2><span id="message-count">0 mensajes MIDI</span></div><p class="secondary">Cada tecla y control deja una señal aquí.</p><div class="monitor-head"><span>EVENTO</span><span>CANAL</span><span>DATOS</span></div><ol id="midi-log"><li class="empty-log">Esperando señal del controlador USB…</li></ol></section>
+    <section class="panel help" id="help"><h2>Deja que suene.</h2><details open><summary>¿Cómo conecto mi Worlde Mini?</summary><p>Abre este estudio en Edge o Chrome de Windows. Conecta el USB, pulsa <b>Activar audio</b> y luego <b>Conectar MIDI</b>. Acepta el permiso del navegador y elige tu Worlde.</p></details><details><summary>El teclado no aparece</summary><p>Prueba otro puerto USB y un cable de datos. Cierra otros programas que usen MIDI y vuelve a conectar. El dispositivo debe permanecer en Windows: si lo conectaste a WSL con usbipd, desconéctalo de WSL primero. Luego pulsa Conectar MIDI.</p></details><details><summary>Veo notas, pero no escucho nada</summary><p>Pulsa Activar audio o Probar sonido. Revisa el volumen de esta página, el mezclador de Windows y que la salida de Windows sean los parlantes del computador. Si cambiaste de salida, recarga la página.</p></details><details><summary>Perillas, pads y pedales</summary><p>La rueda de pitch cambia ±2 semitonos. CC1 controla vibrato, CC7 volumen MIDI, CC11 expresión, CC64 sustain y CC74 brillo. Los pads tocan notas con el sonido elegido; esta versión no incluye un kit de batería. Los números CC dependen de la configuración de tu Worlde. Asigna sus perillas en «Tus perillas, tu sonido».</p></details><button id="diagnostics" class="text-button">Descargar diagnóstico</button><span id="environment" class="environment"></span></section>
+  </div>
+  <footer><span>WORLDE MINI STUDIO</span><span>Hecho para tocar. Sin cuentas. Sin descargas de sonidos.</span></footer>
+</main>
+</body>
+</html>

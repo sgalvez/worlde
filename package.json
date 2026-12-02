@@ -1,0 +1,14 @@
+{
+  "name": "worlde-mini-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check server.mjs && node --check public/app.js && node --check public/synth.js && node --check public/midi.js && node --check public/controls.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
